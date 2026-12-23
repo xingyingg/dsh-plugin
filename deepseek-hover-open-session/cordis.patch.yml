@@ -1,0 +1,3 @@
+- insert:
+    - id: deepseek-hover-open-session
+      name: 'dsh-plugin-deepseek-hover-open-session'

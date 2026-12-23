@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek hover-to-open session",
+    "description": "Rest the pointer on a session row of the sidebar's Workspaces list for about 150 ms and that session opens, so switching conversations needs no second press. This is hover-to-switch, not a click, and it cannot be undone. Only openable rows are triggered: the current row, archived rows and rows whose own \"...\" menu is open are skipped, and resting on a row's \"...\" or hover buttons does not open it. The wait starts only after the pointer really moves onto the row; moving off it, pressing a mouse button, starting a drag, scrolling the list or the wheel, or the window losing focus cancels it. It calls the row's own click handler through the host's normal open path, so it does not reproduce a full press gesture and does not move keyboard focus. The 150 ms wait is shorter than the host's hover card (about 800 ms), so resting on a row that is not current switches before its hover preview appears. Touch, keyboard and shortcut navigation are unchanged, and turning the plugin off restores click-only opening."
+  }
+}

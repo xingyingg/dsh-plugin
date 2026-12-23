@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "title": {
+    "en": "xingyingg DeepSeek DSH plugins",
+    "zh": "xingyingg 的 DeepSeek DSH 插件"
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-deepseek-hover-open-session",
+      "title": {
+        "en": "DeepSeek hover-to-open session",
+        "zh": "DeepSeek 悬浮即开会话"
+      },
+      "description": {
+        "en": "Rest the pointer on a session row of the sidebar's Workspaces list for about 150 ms and that session opens, so switching conversations needs no second press. This is hover-to-switch, not a click, and it cannot be undone. Only openable rows are triggered: the current row, archived rows and rows whose own \"...\" menu is open are skipped, and resting on a row's \"...\" or hover buttons does not open it. The wait starts only after the pointer really moves onto the row; moving off it, pressing a mouse button, starting a drag, scrolling the list or the wheel, or the window losing focus cancels it. It calls the row's own click handler through the host's normal open path, so it does not reproduce a full press gesture and does not move keyboard focus. The 150 ms wait is shorter than the host's hover card (about 800 ms), so resting on a row that is not current switches before its hover preview appears. Touch, keyboard and shortcut navigation are unchanged, and turning the plugin off restores click-only opening.",
+        "zh": "把鼠标停在侧栏「工作区」列表的会话行上约 150 毫秒，该会话就会打开，切换对话不必再按一次鼠标。这是悬停即切换，不是点击，也没有撤销。只有能打开的会话行会触发：你当前所在的这一行、已归档的行、以及行菜单已打开的行都会跳过；指针停在行尾的「…」菜单或悬停按钮上也不会打开。计时只在指针真的移动到该行上之后才开始；离开该行、按下鼠标、开始拖拽、滚动列表或滚轮、窗口失去焦点都会取消。它调用的是该行自己的点击处理器，经由宿主正常的打开路径，因此不模拟完整按下手势、也不移动键盘焦点。150 毫秒短于宿主的悬停卡片（约 800 毫秒），所以停在非当前行上会先切换，不再显示该行的悬浮预览。触摸、键盘和快捷键不受影响；关掉插件后恢复为只能点击打开。"
+      },
+      "icon": "https://cdn.jsdelivr.net/gh/xingyingg/dsh-plugin-deepseek-hover-open-session@main/icon.svg",
+      "author": "xingyingg",
+      "homepage": "https://github.com/xingyingg/dsh-plugin-deepseek-hover-open-session#readme",
+      "repository": {
+        "url": "https://github.com/xingyingg/dsh-plugin-deepseek-hover-open-session"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798013797,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xingyingg/dsh-plugin-deepseek-hover-open-session",
+            "commit": "7c3301dfe5842868d67b267a0b461f9dee268091"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
+          }
+        }
+      ]
+    }
+  ]
+}

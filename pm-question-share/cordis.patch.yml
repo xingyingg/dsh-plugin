@@ -1,0 +1,3 @@
+- insert:
+    - id: pm-question-share
+      name: 'dsh-plugin-pm-question-share'

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Workspace jump bar",
+    "description": "Adds a narrow rail of workspace tiles at the left edge of the sidebar session list, one tile per workspace sized by its session count, so the whole list fits on screen without scrolling. Hovering a tile names the workspace; selecting one expands its group and scrolls that group to the top."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "dsh-plugin-pm-question-share",
+  "version": "0.1.0",
+  "description": "Share pending DeepSeek Harness questions as an offline choice sheet, review the returned answers, and submit them to the waiting agent.",
+  "type": "module",
+  "license": "MIT",
+  "author": "xingyingg",
+  "homepage": "https://github.com/xingyingg/dsh-plugin-pm-question-share#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xingyingg/dsh-plugin-pm-question-share.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xingyingg/dsh-plugin-pm-question-share/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "product-manager",
+    "questionnaire"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "examples",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-user-questions",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

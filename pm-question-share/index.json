@@ -1,0 +1,40 @@
+{
+    "format":  1,
+    "title":  {
+                  "en":  "xingyingg DSH plugins",
+                  "zh":  "xingyingg 的 DSH 插件"
+              },
+    "plugins":  [
+                    {
+                        "name":  "dsh-plugin-pm-question-share",
+                        "title":  {
+                                      "en":  "PM question share",
+                                      "zh":  "产品经理问卷"
+                                  },
+                        "description":  {
+                                            "en":  "While the agent waits for an answer, pale-yellow \"Share with PM\" and \"Import reply\" buttons appear in the question card header, just left of the collapse chevron. Download an offline question sheet; when your product manager sends their reply back, paste the whole reply (including its import code) into \"Import reply\", review or edit the answers, then choose \"Confirm and submit\" to answer the original question directly without selecting again. A countdown can be paused from the dialog. Files are never uploaded and contain no chat history or workspace files.",
+                                            "zh":  "当 agent 正在等你回答时，问题卡片标题栏会出现淡黄色的「分享给产品经理」和「导入回答」，位于折叠箭头左侧。先下载离线问卷；产品经理选好后，把含导入码的整段回复粘贴回「导入回答」，你可以预览、修改，点「确认并提交」后答案会直接提交给原来的问题，无需再次选择。如果该题带倒计时，弹窗里可以选择暂停倒计时。文件不会上传，不包含对话历史或工作区文件。"
+                                        },
+                        "icon":  "https://cdn.jsdelivr.net/gh/xingyingg/dsh-plugin-pm-question-share@main/icon.svg",
+                        "author":  "xingyingg",
+                        "homepage":  "https://github.com/xingyingg/dsh-plugin-pm-question-share#readme",
+                        "repository":  {
+                                           "url":  "https://github.com/xingyingg/dsh-plugin-pm-question-share"
+                                       },
+                        "versions":  [
+                                         {
+                                             "version":  "0.1.0",
+                                             "publishTimestamp":  1797839684,
+                                             "source":  {
+                                                            "type":  "git",
+                                                            "url":  "https://github.com/xingyingg/dsh-plugin-pm-question-share",
+                                                            "commit":  "3f3d837b51a692fccb5c58a1e018cec15c891b2c"
+                                                        },
+                                             "engines":  {
+                                                             "dsh":  "^0.3.0-rc.4"
+                                                         }
+                                         }
+                                     ]
+                    }
+                ]
+}

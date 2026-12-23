@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "PM question share",
+    "description": "While the agent waits for an answer, pale-yellow \"Share with PM\" and \"Import reply\" buttons appear in the question card header, just left of the collapse chevron. Download an offline question sheet; when your product manager sends their reply back, paste the whole reply (including its import code) into \"Import reply\", review or edit the answers, then choose \"Confirm and submit\" to answer the original question directly without selecting again. A countdown can be paused from the dialog. Files are never uploaded and contain no chat history or workspace files."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "dsh-plugin-deepseek-hover-open-session",
+  "version": "0.1.0",
+  "description": "Hovering a session row in the sidebar's Workspaces list for about 150 ms opens that session, exactly as a click would.",
+  "type": "module",
+  "license": "MIT",
+  "author": "xingyingg",
+  "homepage": "https://github.com/xingyingg/dsh-plugin-deepseek-hover-open-session#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xingyingg/dsh-plugin-deepseek-hover-open-session.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xingyingg/dsh-plugin-deepseek-hover-open-session/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "sidebar",
+    "hover",
+    "session"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "locale/*.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-sidebar"
+      ]
+    }
+  }
+}

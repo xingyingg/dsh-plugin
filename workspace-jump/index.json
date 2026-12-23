@@ -1,0 +1,71 @@
+{
+  "format": 1,
+  "title": {
+    "en": "xingyingg DSH plugins",
+    "zh": "xingyingg 的 DSH 插件"
+  },
+  "description": {
+    "en": "Plugin index for bundles published from github.com/xingyingg. Add this file's URL as an index source under Plugins > Discover.",
+    "zh": "来自 github.com/xingyingg 的 DSH 组合包索引。在「插件 → 发现」里把这个文件的 URL 添加为索引源即可浏览和安装。"
+  },
+  "metadata": {
+    "labels": {
+      "navigation": {
+        "title": {
+          "en": "Navigation",
+          "zh": "导航"
+        }
+      }
+    },
+    "sortKeys": {
+      "github_stars": {
+        "title": {
+          "en": "GitHub stars",
+          "zh": "GitHub star 数"
+        },
+        "order": "desc"
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-workspace-jump",
+      "title": {
+        "en": "Workspace jump rail",
+        "zh": "工作区跳转条"
+      },
+      "description": {
+        "en": "A single ribbon with one segment per workspace beside the sidebar session list: rest the pointer on a segment and the sidebar jumps to that workspace's group, no click needed. It expands folded groups, scrolls the group header to the top, marks a jump that cannot land, owns a 28px gutter so nothing sits under it, and uses an ancient-colour palette that follows the light and dark colour schemes.",
+        "zh": "在侧栏会话列表左侧的一条工作区色带，每个工作区一段：鼠标停在某一段上，侧栏即刻跳到对应工作区分组，无需点击。它会展开折叠的分组、把分组行滚到顶部、在跳不过去时标出该段、自带 28px 让位间距，并使用随明暗主题切换的古风配色。"
+      },
+      "icon": "https://cdn.jsdelivr.net/gh/xingyingg/dsh-plugin-workspace-jump@main/icon.svg",
+      "author": "xingyingg",
+      "homepage": "https://github.com/xingyingg/dsh-plugin-workspace-jump#readme",
+      "repository": {
+        "url": "https://github.com/xingyingg/dsh-plugin-workspace-jump"
+      },
+      "metadata": {
+        "labels": [
+          "navigation"
+        ],
+        "sortKeys": {
+          "github_stars": null
+        }
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798013409,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xingyingg/dsh-plugin-workspace-jump",
+            "commit": "0204ef466fa1bd6a8150d8c68a3d2d271579bca5"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
+          }
+        }
+      ]
+    }
+  ]
+}

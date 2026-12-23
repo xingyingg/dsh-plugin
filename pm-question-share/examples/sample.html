@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>请帮我确认几个问题</title>
+  <style>
+      :root {
+        color-scheme: light dark;
+        --pmq-bg: #f3f5fa;
+        --pmq-surface: #ffffff;
+        --pmq-text: #172033;
+        --pmq-muted: #58657b;
+        --pmq-line: #d8e0ed;
+        --pmq-accent: #2f5fd7;
+        --pmq-accent-strong: #244fc0;
+        --pmq-accent-soft: #eaf0ff;
+        --pmq-on-accent: #ffffff;
+        --pmq-danger: #b42318;
+        --pmq-shadow: rgba(24, 40, 71, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --pmq-bg: #0d121b;
+          --pmq-surface: #151d2b;
+          --pmq-text: #e7ecf5;
+          --pmq-muted: #a2aec2;
+          --pmq-line: #2a374d;
+          --pmq-accent: #8aabff;
+          --pmq-accent-strong: #a6beff;
+          --pmq-accent-soft: #1b2b50;
+          --pmq-on-accent: #0d1627;
+          --pmq-danger: #ff8a7d;
+          --pmq-shadow: rgba(0, 0, 0, 0.25);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--pmq-bg);
+        color: var(--pmq-text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        overflow-wrap: break-word;
+      }
+      [hidden] { display: none !important; }
+      .pmq-page { width: 100%; max-width: 760px; margin: 0 auto; padding: 40px 20px 56px; }
+      .pmq-hero { margin-bottom: 24px; }
+      .pmq-eyebrow { margin: 0 0 10px; color: var(--pmq-accent); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+      .pmq-hero h1 { margin: 0; font-size: 34px; line-height: 1.25; letter-spacing: -0.02em; }
+      .pmq-intro { max-width: 64ch; margin: 12px 0 0; color: var(--pmq-muted); font-size: 15px; }
+      .pmq-warning {
+        margin: 0 0 20px;
+        padding: 11px 14px;
+        border: 1px solid var(--pmq-accent);
+        border-radius: 12px;
+        background: var(--pmq-accent-soft);
+        color: var(--pmq-text);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .pmq-note {
+        margin: 0 0 20px;
+        padding: 14px 16px;
+        border-left: 3px solid var(--pmq-accent);
+        border-radius: 0 12px 12px 0;
+        background: var(--pmq-accent-soft);
+      }
+      .pmq-note-label { display: block; margin-bottom: 4px; color: var(--pmq-accent); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+      .pmq-note-text { margin: 0; white-space: pre-wrap; font-size: 14px; }
+      .pmq-question {
+        margin: 0 0 16px;
+        padding: 20px 22px;
+        border: 1px solid var(--pmq-line);
+        border-radius: 16px;
+        background: var(--pmq-surface);
+        box-shadow: 0 1px 2px var(--pmq-shadow);
+      }
+      .pmq-question[data-invalid="true"] { border-color: var(--pmq-danger); }
+      .pmq-q-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--pmq-muted); font-size: 12px; font-weight: 650; }
+      .pmq-q-number { color: var(--pmq-accent); }
+      .pmq-q-type { padding: 2px 8px; border-radius: 999px; background: var(--pmq-accent-soft); color: var(--pmq-accent); font-weight: 600; }
+      .pmq-q-header { margin: 0 0 6px; color: var(--pmq-muted); font-size: 13px; font-weight: 600; }
+      .pmq-q-text { margin: 0; font-size: 19px; line-height: 1.5; font-weight: 650; letter-spacing: -0.005em; }
+      .pmq-detail { margin: 12px 0 0; color: var(--pmq-muted); font-size: 14px; line-height: 1.65; white-space: pre-wrap; }
+      .pmq-controls { min-width: 0; margin: 16px 0 0; padding: 0; border: 0; }
+      .pmq-controls:disabled { opacity: 0.5; }
+      .pmq-option {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        margin-top: 8px;
+        padding: 10px 12px;
+        border: 1px solid var(--pmq-line);
+        border-radius: 11px;
+        background: var(--pmq-surface);
+        cursor: pointer;
+        transition: border-color 0.12s ease, background 0.12s ease;
+      }
+      .pmq-option:first-of-type { margin-top: 0; }
+      .pmq-option:hover { border-color: var(--pmq-accent); }
+      .pmq-option:has(input:checked) { border-color: var(--pmq-accent); background: var(--pmq-accent-soft); }
+      .pmq-option input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--pmq-accent); cursor: pointer; }
+      .pmq-option-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+      .pmq-option-label { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; font-size: 15px; line-height: 1.55; font-weight: 550; }
+      .pmq-badge { display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--pmq-accent); color: var(--pmq-on-accent); font-size: 11px; line-height: 1.7; font-weight: 700; letter-spacing: 0.02em; }
+      .pmq-option-desc { color: var(--pmq-muted); font-size: 13px; line-height: 1.55; white-space: pre-wrap; }
+      .pmq-other { margin: 12px 0 0; }
+      .pmq-other label { display: block; margin-bottom: 5px; color: var(--pmq-muted); font-size: 13px; font-weight: 600; }
+      .pmq-other textarea {
+        display: block;
+        width: 100%;
+        min-height: 56px;
+        resize: vertical;
+        padding: 9px 10px;
+        border: 1px solid var(--pmq-line);
+        border-radius: 10px;
+        background: var(--pmq-bg);
+        color: var(--pmq-text);
+        font: inherit;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .pmq-other textarea::placeholder { color: var(--pmq-muted); opacity: 0.8; }
+      .pmq-other textarea:focus-visible { outline: 2px solid var(--pmq-accent); outline-offset: -1px; }
+      .pmq-option input:focus-visible { outline: 2px solid var(--pmq-accent); outline-offset: 2px; }
+      .pmq-no-options { margin: 0; color: var(--pmq-muted); font-size: 13px; }
+      .pmq-skip { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--pmq-muted); font-size: 13px; cursor: pointer; user-select: none; }
+      .pmq-skip input { width: 15px; height: 15px; margin: 0; accent-color: var(--pmq-muted); }
+      .pmq-error { margin: 9px 0 0; color: var(--pmq-danger); font-size: 13px; line-height: 1.5; font-weight: 550; }
+      .pmq-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin: 22px 0 32px; }
+      .pmq-form-help { flex: 1; min-width: 200px; min-height: 20px; margin: 0; color: var(--pmq-danger); font-size: 13px; line-height: 1.5; }
+      .pmq-submit {
+        margin-left: auto;
+        padding: 12px 22px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--pmq-accent);
+        color: var(--pmq-on-accent);
+        font: inherit;
+        font-size: 15px;
+        font-weight: 650;
+        line-height: 1.2;
+        cursor: pointer;
+        box-shadow: 0 6px 16px var(--pmq-shadow);
+      }
+      .pmq-submit:hover { background: var(--pmq-accent-strong); }
+      .pmq-submit:focus-visible, .pmq-btn:focus-visible { outline: 2px solid var(--pmq-accent); outline-offset: 3px; }
+      .pmq-result {
+        margin-bottom: 28px;
+        padding: 24px 22px;
+        border: 1px solid var(--pmq-line);
+        border-radius: 16px;
+        background: var(--pmq-surface);
+        box-shadow: 0 1px 2px var(--pmq-shadow);
+      }
+      .pmq-result h2 { margin: 0; font-size: 24px; line-height: 1.3; }
+      .pmq-result-intro { margin: 8px 0 14px; color: var(--pmq-muted); font-size: 14px; }
+      .pmq-result textarea {
+        display: block;
+        width: 100%;
+        min-height: 260px;
+        resize: vertical;
+        padding: 14px 16px;
+        border: 1px solid var(--pmq-line);
+        border-radius: 12px;
+        background: var(--pmq-bg);
+        color: var(--pmq-text);
+        font: inherit;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+      .pmq-result textarea:focus-visible { outline: 2px solid var(--pmq-accent); outline-offset: -1px; }
+      .pmq-result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+      .pmq-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0 16px;
+        border: 1px solid var(--pmq-line);
+        border-radius: 10px;
+        background: var(--pmq-surface);
+        color: var(--pmq-text);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 550;
+        cursor: pointer;
+      }
+      .pmq-btn:hover { border-color: var(--pmq-accent); }
+      .pmq-btn-primary { border-color: var(--pmq-accent); background: var(--pmq-accent); color: var(--pmq-on-accent); }
+      .pmq-btn-primary:hover { background: var(--pmq-accent-strong); }
+      .pmq-btn-ghost { border-color: transparent; background: transparent; color: var(--pmq-muted); }
+      .pmq-status { min-height: 20px; margin: 10px 0 0; color: var(--pmq-accent); font-size: 13px; }
+      .pmq-status[data-error="true"] { color: var(--pmq-danger); }
+      .pmq-footer { margin: 24px 0 0; color: var(--pmq-muted); font-size: 12px; text-align: center; }
+      .pmq-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+      @media (max-width: 560px) {
+        .pmq-page { padding: 24px 14px 40px; }
+        .pmq-hero h1 { font-size: 28px; }
+        .pmq-question { padding: 16px; }
+        .pmq-q-text { font-size: 18px; }
+        .pmq-result { padding: 18px 16px; }
+        .pmq-actions { align-items: stretch; flex-direction: column; }
+        .pmq-form-help { min-width: 0; }
+        .pmq-submit { width: 100%; margin-left: 0; }
+      }
+      @media print {
+        body { background: #fff; }
+        .pmq-actions, .pmq-result-actions, .pmq-status, .pmq-footer { display: none !important; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pmq-option { transition: none; }
+      }
+    </style>
+</head>
+<body>
+  <main class="pmq-page">
+    <header class="pmq-hero">
+      <p class="pmq-eyebrow">需求确认 · 来自 DeepSeek Harness</p>
+      <h1>请帮我确认几个问题</h1>
+      <p class="pmq-intro">同事从 DeepSeek Harness 对话里整理了这份问题清单。请选择你的答案，再把结果发回给 TA。</p>
+    </header>
+    <div id="pmq-script-warning" class="pmq-warning" role="note">当前预览可能禁止运行问卷脚本，点击「生成回复」可能没有反应。请点右上角菜单选择「用浏览器打开」，或下载后用 Chrome / Edge 打开本文件。</div>
+    <aside class="pmq-note"><span class="pmq-note-label">同事的留言</span><p class="pmq-note-text">这是插件生成页面的示例，不是真实需求。
+请选择答案后点击“生成回复”；回复里会带一段以 PMQ1. 开头的导入码。把整段回复发给同事，同事会在 DSH 里点“导入回答”，预览并确认后再提交。</p></aside>
+    <form id="pmq-form" novalidate>
+      <div id="pmq-questions">
+        <article class="pmq-question" data-question-card="0" aria-labelledby="pmq-q-0-text">
+          <p class="pmq-q-meta"><span class="pmq-q-number">问题 1</span><span class="pmq-q-type">多选</span></p>
+          <p class="pmq-q-header">范围确认</p>
+          <h2 class="pmq-q-text" id="pmq-q-0-text">首期需要支持哪些导出格式？</h2>
+          <div class="pmq-detail">可多选。这会决定第一版的数据导出范围和验收用例。</div>
+          <fieldset class="pmq-controls" data-controls="0" aria-describedby="pmq-error-0">
+            <legend class="pmq-sr-only">首期需要支持哪些导出格式？</legend>
+            <label class="pmq-option"><input type="checkbox" name="pmq-q-0" value="0" data-question="0" autocomplete="off"><span class="pmq-option-body"><span class="pmq-option-label"><span>CSV</span><span class="pmq-badge">推荐</span></span><span class="pmq-option-desc">方便在表格软件里继续处理，也最容易实现。</span></span></label>
+<label class="pmq-option"><input type="checkbox" name="pmq-q-0" value="1" data-question="0" autocomplete="off"><span class="pmq-option-body"><span class="pmq-option-label"><span>XLSX</span></span><span class="pmq-option-desc">需要保留多个工作表和列宽样式。</span></span></label>
+<label class="pmq-option"><input type="checkbox" name="pmq-q-0" value="2" data-question="0" autocomplete="off"><span class="pmq-option-body"><span class="pmq-option-label"><span>PDF</span></span><span class="pmq-option-desc">适合打印和对外发送，但交互性较弱。</span></span></label>
+            
+            <div class="pmq-other">
+              <label for="pmq-other-0">其他或补充说明</label>
+              <textarea id="pmq-other-0" data-other="0" rows="2" placeholder="可以在这里输入选项之外的答案"></textarea>
+            </div>
+          </fieldset>
+          <label class="pmq-skip"><input type="checkbox" data-skip="0"><span>跳过此题</span></label>
+          <p class="pmq-error" id="pmq-error-0" data-error="0" hidden>请选择答案或跳过此题</p>
+        </article>
+        <article class="pmq-question" data-question-card="1" aria-labelledby="pmq-q-1-text">
+          <p class="pmq-q-meta"><span class="pmq-q-number">问题 2</span><span class="pmq-q-type">单选</span></p>
+          <p class="pmq-q-header">上线方式</p>
+          <h2 class="pmq-q-text" id="pmq-q-1-text">希望采用哪种上线方式？</h2>
+          <div class="pmq-detail">如果选择灰度发布，需要确认首批开放的用户范围。</div>
+          <fieldset class="pmq-controls" data-controls="1" aria-describedby="pmq-error-1">
+            <legend class="pmq-sr-only">希望采用哪种上线方式？</legend>
+            <label class="pmq-option"><input type="radio" name="pmq-q-1" value="0" data-question="1" autocomplete="off"><span class="pmq-option-body"><span class="pmq-option-label"><span>灰度发布</span><span class="pmq-badge">推荐</span></span><span class="pmq-option-desc">先向一小部分用户开放，确认没问题后再全量。</span></span></label>
+<label class="pmq-option"><input type="radio" name="pmq-q-1" value="1" data-question="1" autocomplete="off"><span class="pmq-option-body"><span class="pmq-option-label"><span>全量上线</span></span><span class="pmq-option-desc">一次开放给所有用户。</span></span></label>
+<label class="pmq-option"><input type="radio" name="pmq-q-1" value="2" data-question="1" autocomplete="off"><span class="pmq-option-body"><span class="pmq-option-label"><span>先做内部试用</span></span><span class="pmq-option-desc">只开放给内部同事，收集一轮反馈再决定。</span></span></label>
+            
+            <div class="pmq-other">
+              <label for="pmq-other-1">其他（填写后将替代上面的选项）</label>
+              <textarea id="pmq-other-1" data-other="1" rows="2" placeholder="可以在这里输入选项之外的答案"></textarea>
+            </div>
+          </fieldset>
+          <label class="pmq-skip"><input type="checkbox" data-skip="1"><span>跳过此题</span></label>
+          <p class="pmq-error" id="pmq-error-1" data-error="1" hidden>请选择答案或跳过此题</p>
+        </article>
+        <article class="pmq-question" data-question-card="2" aria-labelledby="pmq-q-2-text">
+          <p class="pmq-q-meta"><span class="pmq-q-number">问题 3</span><span class="pmq-q-type">单选</span></p>
+          <p class="pmq-q-header">补充</p>
+          <h2 class="pmq-q-text" id="pmq-q-2-text">还有哪些需要特别注意的要求？</h2>
+          <div class="pmq-detail">如果没有，可以直接勾选“跳过此题”。</div>
+          <fieldset class="pmq-controls" data-controls="2" aria-describedby="pmq-error-2">
+            <legend class="pmq-sr-only">还有哪些需要特别注意的要求？</legend>
+            
+            <p class="pmq-no-options">请直接填写你的回答</p>
+            <div class="pmq-other">
+              <label for="pmq-other-2">你的回答</label>
+              <textarea id="pmq-other-2" data-other="2" rows="2" placeholder="可以在这里输入选项之外的答案"></textarea>
+            </div>
+          </fieldset>
+          <label class="pmq-skip"><input type="checkbox" data-skip="2"><span>跳过此题</span></label>
+          <p class="pmq-error" id="pmq-error-2" data-error="2" hidden>请选择答案或跳过此题</p>
+        </article>
+      </div>
+      <div class="pmq-actions">
+        <p id="pmq-form-help" class="pmq-form-help" role="status" aria-live="polite"></p>
+        <button id="pmq-generate" class="pmq-submit" type="submit">生成回复</button>
+      </div>
+    </form>
+    <section id="pmq-result" class="pmq-result" aria-labelledby="pmq-result-title" hidden>
+      <p class="pmq-eyebrow">回复已生成</p>
+      <h2 id="pmq-result-title">把这段回答发回给同事</h2>
+      <p class="pmq-result-intro">已经按你的选择整理好。复制下面的全部内容发给同事即可。</p>
+      <label class="pmq-sr-only" for="pmq-answer-text">把这段回答发回给同事</label>
+      <textarea id="pmq-answer-text" readonly rows="12"></textarea>
+      <div class="pmq-result-actions">
+        <button id="pmq-copy" class="pmq-btn pmq-btn-primary" type="button">复制回答</button>
+        <button id="pmq-download" class="pmq-btn" type="button">下载回答</button>
+        <button id="pmq-back" class="pmq-btn pmq-btn-ghost" type="button">返回修改</button>
+      </div>
+      <p id="pmq-status" class="pmq-status" role="status" aria-live="polite"></p>
+    </section>
+    <p class="pmq-footer">答案只保存在当前页面，不会上传。</p>
+  </main>
+  <script id="pmq-data" type="application/json">{"fingerprint":"172efc7","questions":[{"id":"scope","header":"范围确认","question":"首期需要支持哪些导出格式？","detail":"可多选。这会决定第一版的数据导出范围和验收用例。","multi":true,"options":[{"label":"CSV","value":"CSV","description":"方便在表格软件里继续处理，也最容易实现。","recommended":true},{"label":"XLSX","value":"XLSX","description":"需要保留多个工作表和列宽样式。","recommended":false},{"label":"PDF","value":"PDF","description":"适合打印和对外发送，但交互性较弱。","recommended":false}]},{"id":"rollout","header":"上线方式","question":"希望采用哪种上线方式？","detail":"如果选择灰度发布，需要确认首批开放的用户范围。","multi":false,"options":[{"label":"灰度发布","value":"灰度发布","description":"先向一小部分用户开放，确认没问题后再全量。","recommended":true},{"label":"全量上线","value":"全量上线","description":"一次开放给所有用户。","recommended":false},{"label":"先做内部试用","value":"先做内部试用","description":"只开放给内部同事，收集一轮反馈再决定。","recommended":false}]},{"id":"notes","header":"补充","question":"还有哪些需要特别注意的要求？","detail":"如果没有，可以直接勾选“跳过此题”。","multi":false,"options":[]}],"strings":{"title":"请帮我确认几个问题","eyebrow":"需求确认 · 来自 DeepSeek Harness","heading":"请帮我确认几个问题","intro":"同事从 DeepSeek Harness 对话里整理了这份问题清单。请选择你的答案，再把结果发回给 TA。","scriptWarning":"当前预览可能禁止运行问卷脚本，点击「生成回复」可能没有反应。请点右上角菜单选择「用浏览器打开」，或下载后用 Chrome / Edge 打开本文件。","noteLabel":"同事的留言","question":"问题 {n}","single":"单选","multi":"多选","recommended":"推荐","otherSingle":"其他（填写后将替代上面的选项）","otherMulti":"其他或补充说明","otherFree":"你的回答","customPlaceholder":"可以在这里输入选项之外的答案","skip":"跳过此题","submit":"生成回复","required":"请选择答案或跳过此题","resultEyebrow":"回复已生成","resultTitle":"把这段回答发回给同事","resultIntro":"已经按你的选择整理好。复制下面的全部内容发给同事即可。","copy":"复制回答","copied":"已复制","copyFailed":"复制失败，请手动选中文本后复制","back":"返回修改","download":"下载回答","footer":"答案只保存在当前页面，不会上传。","answer":"回答：","skipped":"已跳过","customPrefix":"补充：","join":"、","supplement":"；","summaryIntro":"以下是我的选择：","importHeading":"给 DeepSeek Harness 的导入码（请连同上面的回答一起发回）：","answerFilename":"我的回答","noOptions":"请直接填写你的回答"}}</script>
+  <script>
+(function () {
+  "use strict";
+  var data = JSON.parse(document.getElementById("pmq-data").textContent);
+  var questions = data.questions;
+  var form = document.getElementById("pmq-form");
+  var result = document.getElementById("pmq-result");
+  var answerText = document.getElementById("pmq-answer-text");
+  var status = document.getElementById("pmq-status");
+  var formHelp = document.getElementById("pmq-form-help");
+  var statusTimer = 0;
+
+  function controlsOf(index) {
+    return document.querySelector('[data-controls="' + index + '"]');
+  }
+  function otherOf(index) {
+    return document.querySelector('[data-other="' + index + '"]');
+  }
+  function skipOf(index) {
+    return document.querySelector('[data-skip="' + index + '"]');
+  }
+  function pickedOf(index) {
+    return Array.prototype.slice.call(document.querySelectorAll('[data-question="' + index + '"]:checked'));
+  }
+
+  function setQuestionError(index, visible) {
+    var error = document.querySelector('[data-error="' + index + '"]');
+    var card = document.querySelector('[data-question-card="' + index + '"]');
+    var controls = controlsOf(index);
+    if (!error || !card || !controls) return;
+    error.hidden = !visible;
+    if (visible) card.setAttribute("data-invalid", "true");
+    else card.removeAttribute("data-invalid");
+    if (visible) controls.setAttribute("aria-invalid", "true");
+    else controls.removeAttribute("aria-invalid");
+  }
+
+  function answerOf(index) {
+    var q = questions[index];
+    if (skipOf(index).checked) {
+      return { text: data.strings.skipped, skipped: true, selected: [], custom: "" };
+    }
+    var other = otherOf(index).value.trim();
+    var inputs = pickedOf(index);
+    var picked = [];
+    for (var k = 0; k < inputs.length; k++) {
+      var pickedOption = q.options[Number(inputs[k].value)];
+      picked.push(pickedOption.value || pickedOption.label);
+    }
+    if (q.multi) {
+      var parts = [];
+      if (picked.length > 0) parts.push(picked.join(data.strings.join));
+      if (other !== "") parts.push(data.strings.customPrefix + other);
+      if (parts.length === 0) return null;
+      return { text: parts.join(data.strings.supplement), skipped: false, selected: picked, custom: other };
+    }
+    if (other !== "") {
+      return { text: data.strings.customPrefix + other, skipped: false, selected: [], custom: other };
+    }
+    if (picked.length > 0) {
+      return { text: picked[0], skipped: false, selected: [picked[0]], custom: "" };
+    }
+    return null;
+  }
+
+  function encodeBase64Url(text) {
+    var encoded = encodeURIComponent(text);
+    var binary = "";
+    for (var i = 0; i < encoded.length; i++) {
+      if (encoded.charAt(i) === "%") {
+        binary += String.fromCharCode(parseInt(encoded.substr(i + 1, 2), 16));
+        i += 2;
+      } else {
+        binary += encoded.charAt(i);
+      }
+    }
+    return btoa(binary).split("+").join("-").split("/").join("_").replace(/=+$/, "");
+  }
+
+  function answersCode() {
+    var answers = [];
+    for (var i = 0; i < questions.length; i++) {
+      var a = answerOf(i);
+      if (a === null) return "";
+      var item = { id: questions[i].id || "", selected: a.selected.slice() };
+      if (a.custom !== "") item.custom = a.custom;
+      answers.push(item);
+    }
+    var payload = { v: 1, f: data.fingerprint, answers: answers };
+    return "PMQ1." + encodeBase64Url(JSON.stringify(payload));
+  }
+
+  function summaryText() {
+    var lines = [];
+    for (var i = 0; i < questions.length; i++) {
+      var q = questions[i];
+      var a = answerOf(i);
+      var title = (i + 1) + ". " + (q.header ? q.header + " · " : "") + q.question;
+      lines.push(title + "\n" + data.strings.answer + (a ? a.text : ""));
+    }
+    return data.strings.summaryIntro + "\n\n" + lines.join("\n\n")
+      + "\n\n" + data.strings.importHeading + "\n" + answersCode();
+  }
+
+  for (var i = 0; i < questions.length; i++) {
+    (function (index) {
+      var q = questions[index];
+      var controls = controlsOf(index);
+      var other = otherOf(index);
+      var skip = skipOf(index);
+      skip.addEventListener("change", function () {
+        controls.disabled = skip.checked;
+        if (skip.checked) setQuestionError(index, false);
+      });
+      other.addEventListener("input", function () {
+        setQuestionError(index, false);
+        if (!q.multi && other.value.trim() !== "") {
+          var choices = document.querySelectorAll('[data-question="' + index + '"]');
+          for (var n = 0; n < choices.length; n++) choices[n].checked = false;
+        }
+      });
+      var inputs = document.querySelectorAll('[data-question="' + index + '"]');
+      for (var n = 0; n < inputs.length; n++) {
+        inputs[n].addEventListener("change", function (event) {
+          if (!q.multi && event.target.checked) other.value = "";
+          setQuestionError(index, false);
+        });
+      }
+    })(i);
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var first = -1;
+    for (var i = 0; i < questions.length; i++) {
+      var missing = answerOf(i) === null;
+      setQuestionError(i, missing);
+      if (missing && first < 0) first = i;
+    }
+    if (first >= 0) {
+      formHelp.textContent = data.strings.required;
+      var card = document.querySelector('[data-question-card="' + first + '"]');
+      if (card) card.scrollIntoView({ block: "center" });
+      var target = controlsOf(first).querySelector("input, textarea");
+      if (target) target.focus({ preventScroll: true });
+      return;
+    }
+    formHelp.textContent = "";
+    answerText.value = summaryText();
+    form.hidden = true;
+    result.hidden = false;
+    answerText.focus();
+    answerText.select();
+    result.scrollIntoView({ block: "start" });
+  });
+
+  form.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault();
+      document.getElementById("pmq-generate").click();
+    }
+  });
+
+  document.getElementById("pmq-back").addEventListener("click", function () {
+    result.hidden = true;
+    form.hidden = false;
+    status.textContent = "";
+    status.removeAttribute("data-error");
+    var firstInput = form.querySelector("input:not(:disabled), textarea:not(:disabled)");
+    if (firstInput) firstInput.focus();
+  });
+
+  function flash(message, isError) {
+    status.textContent = message;
+    if (isError) status.setAttribute("data-error", "true");
+    else status.removeAttribute("data-error");
+    clearTimeout(statusTimer);
+    if (!isError) statusTimer = setTimeout(function () { status.textContent = ""; }, 3000);
+  }
+
+  document.getElementById("pmq-copy").addEventListener("click", function () {
+    var text = answerText.value;
+    function fallback() {
+      var ok = false;
+      try {
+        answerText.focus();
+        answerText.select();
+        ok = document.execCommand("copy");
+      } catch (error) {
+        ok = false;
+      }
+      flash(ok ? data.strings.copied : data.strings.copyFailed, !ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        flash(data.strings.copied, false);
+      }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  document.getElementById("pmq-download").addEventListener("click", function () {
+    var blob = new Blob([answerText.value], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = data.strings.answerFilename + ".txt";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  var scriptWarning = document.getElementById("pmq-script-warning");
+  if (scriptWarning) scriptWarning.hidden = true;
+})();
+    </script>
+</body>
+</html>
