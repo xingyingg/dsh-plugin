@@ -1,0 +1,112 @@
+{
+    "format":  1,
+    "title":  {
+                  "en":  "xingyingg DSH plugins",
+                  "zh":  "xingyingg DSH plugins"
+              },
+    "description":  {
+                        "en":  "Unified index for the DSH plugins in github.com/xingyingg/dsh-plugin.",
+                        "zh":  "Unified index for the DSH plugins in github.com/xingyingg/dsh-plugin."
+                    },
+    "plugins":  [
+                    {
+                        "name":  "dsh-plugin-pm-question-share",
+                        "title":  {
+                                      "en":  "PM question share",
+                                      "zh":  "产品经理问卷"
+                                  },
+                        "description":  {
+                                            "en":  "While the agent waits for an answer, pale-yellow \"Share with PM\" and \"Import reply\" buttons appear in the question card header, just left of the collapse chevron. Download an offline question sheet; when your product manager sends their reply back, paste the whole reply (including its import code) into \"Import reply\", review or edit the answers, then choose \"Confirm and submit\" to answer the original question directly without selecting again. A countdown can be paused from the dialog. Files are never uploaded and contain no chat history or workspace files.",
+                                            "zh":  "当 agent 正在等你回答时，问题卡片标题栏会出现淡黄色的「分享给产品经理」和「导入回答」，位于折叠箭头左侧。先下载离线问卷；产品经理选好后，把含导入码的整段回复粘贴回「导入回答」，你可以预览、修改，点「确认并提交」后答案会直接提交给原来的问题，无需再次选择。如果该题带倒计时，弹窗里可以选择暂停倒计时。文件不会上传，不包含对话历史或工作区文件。"
+                                        },
+                        "icon":  "pm-question-share/icon.svg",
+                        "author":  "xingyingg",
+                        "homepage":  "https://github.com/xingyingg/dsh-plugin/tree/main/pm-question-share#readme",
+                        "repository":  {
+                                           "url":  "https://github.com/xingyingg/dsh-plugin",
+                                           "directory":  "pm-question-share"
+                                       },
+                        "versions":  [
+                                         {
+                                             "version":  "0.1.0",
+                                             "publishTimestamp":  1798014750,
+                                             "source":  {
+                                                            "type":  "git",
+                                                            "url":  "https://github.com/xingyingg/dsh-plugin",
+                                                            "commit":  "d47604ecc4f29bb560cd142885e8bff376d63703",
+                                                            "path":  "pm-question-share"
+                                                        },
+                                             "engines":  {
+                                                             "dsh":  "^0.3.0-rc.4"
+                                                         }
+                                         }
+                                     ]
+                    },
+                    {
+                        "name":  "dsh-plugin-workspace-jump",
+                        "title":  {
+                                      "en":  "Workspace jump rail",
+                                      "zh":  "工作区跳转条"
+                                  },
+                        "description":  {
+                                            "en":  "A single ribbon with one segment per workspace beside the sidebar session list: rest the pointer on a segment and the sidebar jumps to that workspace\u0027s group, no click needed. It expands folded groups, scrolls the group header to the top, marks a jump that cannot land, owns a 28px gutter so nothing sits under it, and uses an ancient-colour palette that follows the light and dark colour schemes.",
+                                            "zh":  "在侧栏会话列表左侧的一条工作区色带，每个工作区一段：鼠标停在某一段上，侧栏即刻跳到对应工作区分组，无需点击。它会展开折叠的分组、把分组行滚到顶部、在跳不过去时标出该段、自带 28px 让位间距，并使用随明暗主题切换的古风配色。"
+                                        },
+                        "icon":  "workspace-jump/icon.svg",
+                        "author":  "xingyingg",
+                        "homepage":  "https://github.com/xingyingg/dsh-plugin/tree/main/workspace-jump#readme",
+                        "repository":  {
+                                           "url":  "https://github.com/xingyingg/dsh-plugin",
+                                           "directory":  "workspace-jump"
+                                       },
+                        "versions":  [
+                                         {
+                                             "version":  "0.1.0",
+                                             "publishTimestamp":  1798014750,
+                                             "source":  {
+                                                            "type":  "git",
+                                                            "url":  "https://github.com/xingyingg/dsh-plugin",
+                                                            "commit":  "d47604ecc4f29bb560cd142885e8bff376d63703",
+                                                            "path":  "workspace-jump"
+                                                        },
+                                             "engines":  {
+                                                             "dsh":  "^0.3.0-rc.4"
+                                                         }
+                                         }
+                                     ]
+                    },
+                    {
+                        "name":  "dsh-plugin-deepseek-hover-open-session",
+                        "title":  {
+                                      "en":  "DeepSeek hover-to-open session",
+                                      "zh":  "DeepSeek 悬浮即开会话"
+                                  },
+                        "description":  {
+                                            "en":  "Rest the pointer on a session row of the sidebar\u0027s Workspaces list for about 150 ms and that session opens, so switching conversations needs no second press. This is hover-to-switch, not a click, and it cannot be undone. Only openable rows are triggered: the current row, archived rows and rows whose own \"...\" menu is open are skipped, and resting on a row\u0027s \"...\" or hover buttons does not open it. The wait starts only after the pointer really moves onto the row; moving off it, pressing a mouse button, starting a drag, scrolling the list or the wheel, or the window losing focus cancels it. It calls the row\u0027s own click handler through the host\u0027s normal open path, so it does not reproduce a full press gesture and does not move keyboard focus. The 150 ms wait is shorter than the host\u0027s hover card (about 800 ms), so resting on a row that is not current switches before its hover preview appears. Touch, keyboard and shortcut navigation are unchanged, and turning the plugin off restores click-only opening.",
+                                            "zh":  "把鼠标停在侧栏「工作区」列表的会话行上约 150 毫秒，该会话就会打开，切换对话不必再按一次鼠标。这是悬停即切换，不是点击，也没有撤销。只有能打开的会话行会触发：你当前所在的这一行、已归档的行、以及行菜单已打开的行都会跳过；指针停在行尾的「…」菜单或悬停按钮上也不会打开。计时只在指针真的移动到该行上之后才开始；离开该行、按下鼠标、开始拖拽、滚动列表或滚轮、窗口失去焦点都会取消。它调用的是该行自己的点击处理器，经由宿主正常的打开路径，因此不模拟完整按下手势、也不移动键盘焦点。150 毫秒短于宿主的悬停卡片（约 800 毫秒），所以停在非当前行上会先切换，不再显示该行的悬浮预览。触摸、键盘和快捷键不受影响；关掉插件后恢复为只能点击打开。"
+                                        },
+                        "icon":  "deepseek-hover-open-session/icon.svg",
+                        "author":  "xingyingg",
+                        "homepage":  "https://github.com/xingyingg/dsh-plugin/tree/main/deepseek-hover-open-session#readme",
+                        "repository":  {
+                                           "url":  "https://github.com/xingyingg/dsh-plugin",
+                                           "directory":  "deepseek-hover-open-session"
+                                       },
+                        "versions":  [
+                                         {
+                                             "version":  "0.1.0",
+                                             "publishTimestamp":  1798014750,
+                                             "source":  {
+                                                            "type":  "git",
+                                                            "url":  "https://github.com/xingyingg/dsh-plugin",
+                                                            "commit":  "d47604ecc4f29bb560cd142885e8bff376d63703",
+                                                            "path":  "deepseek-hover-open-session"
+                                                        },
+                                             "engines":  {
+                                                             "dsh":  "^0.3.0-rc.4"
+                                                         }
+                                         }
+                                     ]
+                    }
+                ]
+}
