@@ -7,7 +7,7 @@ Unified repository for DeepSeek Harness plugins.
 Enable the experimental **Custom plugin indexes** bundle, open **Plugins -> Discover -> Add index source**, and add:
 
 ```text
-https://cdn.jsdelivr.net/gh/xingyingg/dsh-plugin@v0.1.1/index.json
+https://cdn.jsdelivr.net/gh/xingyingg/dsh-plugin@v0.1.2/index.json
 ```
 
 Then install any listed plugin. Each plugin is a package inside this repository; DSH installs it with the repository URL, a pinned commit, and the plugin directory.

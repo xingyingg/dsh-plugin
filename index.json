@@ -61,6 +61,19 @@
                                        },
                         "versions":  [
                                          {
+                                             "version":  "0.1.1",
+                                             "publishTimestamp":  1798097491,
+                                             "source":  {
+                                                            "type":  "git",
+                                                            "url":  "https://github.com/xingyingg/dsh-plugin",
+                                                            "commit":  "a18c0cd48284429916e0577a8b370af5271c145d",
+                                                            "path":  "workspace-jump"
+                                                        },
+                                             "engines":  {
+                                                             "dsh":  "^0.3.0-rc.4"
+                                                         }
+                                         },
+                                         {
                                              "version":  "0.1.0",
                                              "publishTimestamp":  1798081357,
                                              "source":  {
