@@ -29,11 +29,11 @@
                         "versions":  [
                                          {
                                              "version":  "0.1.0",
-                                             "publishTimestamp":  1798014750,
+                                             "publishTimestamp":  1798081357,
                                              "source":  {
                                                             "type":  "git",
                                                             "url":  "https://github.com/xingyingg/dsh-plugin",
-                                                            "commit":  "d47604ecc4f29bb560cd142885e8bff376d63703",
+                                                            "commit":  "bc491f374083f60ed009175e39f49cd52f487e4f",
                                                             "path":  "pm-question-share"
                                                         },
                                              "engines":  {
@@ -62,11 +62,11 @@
                         "versions":  [
                                          {
                                              "version":  "0.1.0",
-                                             "publishTimestamp":  1798014750,
+                                             "publishTimestamp":  1798081357,
                                              "source":  {
                                                             "type":  "git",
                                                             "url":  "https://github.com/xingyingg/dsh-plugin",
-                                                            "commit":  "d47604ecc4f29bb560cd142885e8bff376d63703",
+                                                            "commit":  "bc491f374083f60ed009175e39f49cd52f487e4f",
                                                             "path":  "workspace-jump"
                                                         },
                                              "engines":  {
@@ -95,12 +95,45 @@
                         "versions":  [
                                          {
                                              "version":  "0.1.0",
-                                             "publishTimestamp":  1798014750,
+                                             "publishTimestamp":  1798081357,
                                              "source":  {
                                                             "type":  "git",
                                                             "url":  "https://github.com/xingyingg/dsh-plugin",
-                                                            "commit":  "d47604ecc4f29bb560cd142885e8bff376d63703",
+                                                            "commit":  "bc491f374083f60ed009175e39f49cd52f487e4f",
                                                             "path":  "deepseek-hover-open-session"
+                                                        },
+                                             "engines":  {
+                                                             "dsh":  "^0.3.0-rc.4"
+                                                         }
+                                         }
+                                     ]
+                    },
+                    {
+                        "name":  "dsh-plugin-task-board",
+                        "title":  {
+                                      "en":  "Task board",
+                                      "zh":  "任务看板"
+                                  },
+                        "description":  {
+                                            "en":  "Turns the task list an agent wrote in any session into a board page with one card per task and per-task actions: start a task in a new conversation, open or unlink its session, and set its status. It reads the agent\u0027s own todo_write plan, the outstanding to-dos in a final reply, or both; reply-sourced imports stop at a candidate list for you to pick.",
+                                            "zh":  "把任意会话里 agent 写下的任务清单变成看板页面，每项任务一张卡片并带操作：把任务派发到新会话、打开或取消关联会话、设置任务状态。可以读 agent 自己的 todo_write 计划、最终回复里的待办项，或两者；从回复解析出的候选会先列出来让你勾选。"
+                                        },
+                        "icon":  "task-board/icon.svg",
+                        "author":  "xingyingg",
+                        "homepage":  "https://github.com/xingyingg/dsh-plugin/tree/main/task-board#readme",
+                        "repository":  {
+                                           "url":  "https://github.com/xingyingg/dsh-plugin",
+                                           "directory":  "task-board"
+                                       },
+                        "versions":  [
+                                         {
+                                             "version":  "0.1.0",
+                                             "publishTimestamp":  1798081357,
+                                             "source":  {
+                                                            "type":  "git",
+                                                            "url":  "https://github.com/xingyingg/dsh-plugin",
+                                                            "commit":  "bc491f374083f60ed009175e39f49cd52f487e4f",
+                                                            "path":  "task-board"
                                                         },
                                              "engines":  {
                                                              "dsh":  "^0.3.0-rc.4"
