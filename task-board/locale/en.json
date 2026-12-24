@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Task board",
+    "description": "Turns a session's tasks into a board page with one card per task. Open it from a workspace's \"...\" menu (Task board), from the left sidebar's panel list, or with its shortcut (Mod+Alt+T on Desktop, Mod+Shift+T on Web, rebindable in Settings \u2192 Shortcuts); then paste a session id to import and choose what counts as a task: the agent's own plan (todo_write), the to-dos its final reply says are still outstanding, or both. A reply-sourced import first shows the candidates it parsed (gap-table rows like A1, checkbox items, bullets under an outstanding-work heading, and a trailing \"pick one of these\" list) so you can tick the ones to track; cards keep the original label (A1, \u2460), the heading it came from, and a level chip taken from a level column when the reply has one and inferred from the heading otherwise. Each board row in the list offers Clear tasks, which empties that import's task list and marks in one click (undoable, and Read again restores the list from the same source). Each card offers Start in a new conversation, which prepares that task's prompt in a fresh session of the same workspace without sending it, and the board prompts you to mark the task completed, in progress, failed, or ignored once that session's turn ends. Board data is stored in this browser only.",
+    "detail": "docs/DETAIL.md"
+  }
+}

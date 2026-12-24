@@ -1,0 +1,60 @@
+{
+  "name": "dsh-plugin-task-board",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Turns the agent's task list of any session into a task board page with per-task actions.",
+  "license": "MIT",
+  "author": "xingyingg",
+  "homepage": "https://github.com/xingyingg/dsh-plugin/tree/main/task-board#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xingyingg/dsh-plugin.git",
+    "directory": "task-board"
+  },
+  "bugs": {
+    "url": "https://github.com/xingyingg/dsh-plugin/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "task",
+    "todo",
+    "board",
+    "workspace"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

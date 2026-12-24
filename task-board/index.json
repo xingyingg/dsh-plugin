@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Task board",
+    "zh": "任务看板"
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-task-board",
+      "title": {
+        "en": "Task board",
+        "zh": "任务看板"
+      },
+      "description": {
+        "en": "Turns the task list an agent wrote in any session into a board page with one card per task and per-task actions: start a task in a new conversation, open or unlink its session, and set its status. It reads the agent's own todo_write plan, the outstanding to-dos in a final reply, or both; reply-sourced imports stop at a candidate list for you to pick.",
+        "zh": "把任意会话里 agent 写下的任务清单变成看板页面，每项任务一张卡片并带操作：把任务派发到新会话、打开或取消关联会话、设置任务状态。可以读 agent 自己的 todo_write 计划、最终回复里的待办项，或两者；从回复解析出的候选会先列出来让你勾选。"
+      }
+    }
+  ]
+}
