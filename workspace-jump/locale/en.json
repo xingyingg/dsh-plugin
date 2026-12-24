@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Workspace jump bar",
-    "description": "Adds a narrow rail of workspace tiles at the left edge of the sidebar session list, one tile per workspace sized by its session count, so the whole list fits on screen without scrolling. Hovering a tile names the workspace; selecting one expands its group and scrolls that group to the top."
+    "description": "Adds one ribbon beside the sidebar session list, one segment per workspace, its length set by that workspace's session count so the whole list fits on screen without scrolling. Rest the pointer on a segment and the sidebar jumps straight to that workspace's group: folded groups are expanded and the group header scrolls to the top. Segments use an ancient-colour palette that follows the light and dark colour scheme, and the ribbon keeps a 28px gutter so nothing sits under it."
   }
 }

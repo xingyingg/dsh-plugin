@@ -33,7 +33,6 @@ window.__ModuleLoader__.load({
       'rail.aria': '工作区跳转条',
       'rail.hint': '鼠标停在左侧色块上，即刻跳到侧栏里对应的分组',
       'rail.miss': '没能跳到这个工作区分组：可能列表未按工作区分组、侧栏搜索没清空，或需要先展开上层分组',
-      'rail.offset': '轨道位置异常：实际落在 {x},{y}，{width}×{height}（预期 {left},{top}）',
       'tile.aria': '跳到工作区 {name}',
       'tile.ariaEmpty': '跳到工作区 {name}（暂无会话）',
     }
@@ -41,7 +40,6 @@ window.__ModuleLoader__.load({
       'rail.aria': 'Workspace jump rail',
       'rail.hint': 'Rest the pointer on a block to jump straight to that workspace group',
       'rail.miss': 'Could not jump to that workspace group: the list may not be grouped by workspace, the sidebar search may still be active, or an outer group needs expanding first',
-      'rail.offset': 'Rail is misplaced: rendered at {x},{y}, {width}×{height} (expected {left},{top})',
       'tile.aria': 'Jump to workspace {name}',
       'tile.ariaEmpty': 'Jump to workspace {name} (no sessions)',
     }
@@ -112,21 +110,6 @@ window.__ModuleLoader__.load({
       cursor: 'pointer',
       pointerEvents: 'auto',
       font: 'inherit',
-    }
-    const CARD_STYLE = {
-      position: 'absolute',
-      boxSizing: 'border-box',
-      margin: 0,
-      padding: '4px 8px',
-      borderWidth: '1px',
-      borderStyle: 'solid',
-      borderColor: 'var(--dsw-alias-border-l1)',
-      borderRadius: '6px',
-      background: 'var(--dsw-alias-bg-overlay)',
-      color: 'var(--dsw-alias-label-primary)',
-      fontSize: '12px',
-      lineHeight: '16px',
-      pointerEvents: 'none',
     }
     const LIVE_STYLE = {
       position: 'absolute',
@@ -442,7 +425,10 @@ window.__ModuleLoader__.load({
       const [hovered, setHovered] = useState(null)
       const [focused, setFocused] = useState(null)
       const [status, setStatus] = useState(null)
-      const [offset, setOffset] = useState(null)
+      // Correction for a foreign containing block that moved the rail; see the
+      // calibration effect below.
+      const [shift, setShift] = useState({ x: 0, y: 0 })
+      const attempts = useRef(0)
       const items = useWorkspaces(state => state.items) || EMPTY_ITEMS
       const currentSessionId = typeof useSessions === 'function'
         ? useSessions(state => {
@@ -477,29 +463,6 @@ window.__ModuleLoader__.load({
           frame = 0
           const box = listAreaBox()
           setRail(previous => (sameBox(previous, box) ? previous : box))
-          // Self-check: the rail must land on the measured box. A foreign
-          // containing block (transform, contain) would move it, and a moved
-          // rail is unusable, so the difference is reported rather than failing
-          // silently.
-          const element = railRef.current
-          if (element === null || box === null) {
-            setOffset(previous => (previous === null ? previous : null))
-            return
-          }
-          const rect = element.getBoundingClientRect()
-          const found = Math.abs(rect.left - box.left) <= 1 && Math.abs(rect.top - box.top) <= 1
-            && Math.abs(rect.width - RAIL_WIDTH) <= 1 && Math.abs(rect.height - box.height) <= 1
-          const next = found ? null : {
-            x: Math.round(rect.left), y: Math.round(rect.top),
-            width: Math.round(rect.width), height: Math.round(rect.height),
-            left: Math.round(box.left), top: Math.round(box.top),
-          }
-          setOffset(previous => {
-            if (previous === null || next === null) return previous === next ? previous : next
-            return previous.x === next.x && previous.y === next.y && previous.width === next.width
-              && previous.height === next.height && previous.left === next.left && previous.top === next.top
-              ? previous : next
-          })
         }
         const schedule = () => { if (frame === 0) frame = requestAnimationFrame(measure) }
         const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null
@@ -517,6 +480,36 @@ window.__ModuleLoader__.load({
           if (frame !== 0) cancelAnimationFrame(frame)
         }
       }, [itemCount])
+
+      // Calibration: after every commit, compare where the rail actually landed
+      // with the box it was aimed at. A foreign containing block (a transform or
+      // `contain` above the rail) shifts it; the difference is folded back into
+      // `shift`, so the rail still ends up on the list area. Nothing is drawn
+      // over the sidebar: a correction is reported to the console only.
+      useEffect(() => {
+        if (rail === null) return undefined
+        const handle = requestAnimationFrame(() => {
+          const element = railRef.current
+          if (element === null) return
+          const rect = element.getBoundingClientRect()
+          const dx = rail.left - rect.left
+          const dy = rail.top - rect.top
+          if (Math.abs(dx) <= 1 && Math.abs(dy) <= 1) {
+            attempts.current = 0
+            return
+          }
+          if (attempts.current >= 4) return
+          attempts.current += 1
+          console.warn('[workspace-jump] rail landed at ' + Math.round(rect.left) + ',' + Math.round(rect.top)
+            + ' instead of ' + Math.round(rail.left) + ',' + Math.round(rail.top)
+            + '; correcting by ' + Math.round(dx) + ',' + Math.round(dy))
+          setShift(previous => ({ x: previous.x + dx, y: previous.y + dy }))
+        })
+        return () => { cancelAnimationFrame(handle) }
+      }, [rail, shift])
+
+      // A new target box gets a fresh set of correction attempts.
+      useEffect(() => { attempts.current = 0 }, [rail])
 
       useEffect(() => {
         if (status === null) return undefined
@@ -594,8 +587,8 @@ window.__ModuleLoader__.load({
           title: t('rail.hint'),
           style: {
             ...RAIL_BASE_STYLE,
-            left: `${rail.left}px`,
-            top: `${rail.top}px`,
+            left: `${rail.left + shift.x}px`,
+            top: `${rail.top + shift.y}px`,
             height: `${rail.height}px`,
             width: `${RAIL_WIDTH}px`,
           },
@@ -633,18 +626,6 @@ window.__ModuleLoader__.load({
             onClick: onPress(item, index),
           })
         })),
-        offset === null ? null : h('div', {
-          key: 'offset',
-          className: 'dsh-wj-offset',
-          style: {
-            ...CARD_STYLE,
-            left: `${rail.left}px`,
-            top: `${rail.top + rail.height + 4}px`,
-            width: `${Math.max(120, Math.min(240, rail.right - rail.left - 8))}px`,
-            borderColor: 'var(--dsw-alias-state-warn-primary)',
-            color: 'var(--dsw-alias-state-warn-primary)',
-          },
-        }, t('rail.offset', offset)),
         live,
       )
 

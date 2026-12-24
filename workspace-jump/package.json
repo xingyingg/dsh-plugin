@@ -1,8 +1,8 @@
 {
   "name": "dsh-plugin-workspace-jump",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
-  "description": "Puts a narrow overview rail of every workspace beside the sidebar session list; selecting a tile expands and scrolls that workspace's group into view.",
+  "description": "Puts a single ribbon with one segment per workspace beside the sidebar session list; resting the pointer on a segment jumps to that workspace's group, with no click needed.",
   "license": "MIT",
   "keywords": [
     "deepseek-harness",

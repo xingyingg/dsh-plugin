@@ -54,6 +54,18 @@
       },
       "versions": [
         {
+          "version": "0.1.1",
+          "publishTimestamp": 1798097491,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/xingyingg/dsh-plugin-workspace-jump",
+            "commit": "4191952c8590c947da34486e7d6fc860cd4c70a2"
+          },
+          "engines": {
+            "dsh": "^0.3.0-rc.4"
+          }
+        },
+        {
           "version": "0.1.0",
           "publishTimestamp": 1798013409,
           "source": {

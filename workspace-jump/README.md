@@ -76,6 +76,10 @@ also be installed directly.
 
 - `client.js` is the browser half, loaded through `window.__ModuleLoader__.load`. It
   registers one `shell.overlay` entry and renders it through the frame's document portal.
+- The rail calibrates its own placement after every layout commit: it compares where it
+  landed with the list area it aims at and folds the difference back in, so a host change
+  that moves the fixed layer cannot push it off the list. Corrections are reported to the
+  browser console only; nothing is drawn over the sidebar.
 - `index.js` is the host half and registers nothing.
 - `cordis.patch.yml` inserts the single plugin row.
 
